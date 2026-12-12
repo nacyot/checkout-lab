@@ -1,0 +1,30 @@
+name: verify-extra
+on: push
+jobs:
+  fetch-tags:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-tags: true
+      - name: List tags
+        run: |
+          git tag | wc -l
+          git tag
+  submodule-depth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Inspect submodule history
+        run: |
+          git -C sub rev-parse --is-shallow-repository
+          git -C sub rev-list --count HEAD
+  checkout-v4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read README
+        run: cat README.md
