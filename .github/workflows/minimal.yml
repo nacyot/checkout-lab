@@ -1,0 +1,14 @@
+name: minimal
+on: push
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Inspect workspace
+        run: |
+          pwd
+          git rev-parse --is-shallow-repository
+          git log --oneline
+          git tag | wc -l
+          cat README.md

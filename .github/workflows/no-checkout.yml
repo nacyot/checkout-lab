@@ -1,0 +1,11 @@
+name: no-checkout
+on: push
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect workspace
+        run: |
+          pwd
+          ls -la
+          cat README.md

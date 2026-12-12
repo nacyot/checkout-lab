@@ -1,0 +1,21 @@
+name: submodules
+on: push
+jobs:
+  without-submodules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: List sub directory
+        run: |
+          ls -la
+          ls sub/
+  with-submodules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: List sub directory
+        run: |
+          ls sub/
+          cat sub/README.md
