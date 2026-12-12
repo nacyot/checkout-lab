@@ -1,0 +1,17 @@
+name: push-without-write-permission
+on: push
+permissions:
+  contents: read
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Push a file
+        run: |
+          date -u > pushed-without-write-permission.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pushed-without-write-permission.txt
+          git commit -m "pushed without write permission"
+          git push
