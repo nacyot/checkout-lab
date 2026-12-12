@@ -4,8 +4,9 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect workspace
+      - name: List workspace
         run: |
           pwd
           ls -la
-          cat README.md
+      - name: Read README
+        run: cat README.md
